@@ -4,11 +4,16 @@ Setup details beyond [`CONTRIBUTING.md`](../.github/CONTRIBUTING.md).
 
 ## Prerequisites
 
-Install Node 24, the pnpm version in `packageManager` in [`package.json`](../package.json), and the Bun version in [`config/.bun-version`](../config/.bun-version).
+In this fork, use `mise trust` and `mise install` from the checkout root to
+install the desktop toolchain. The pnpm and Bun entries in `mise.toml` mirror
+`packageManager` in [`package.json`](../package.json) and
+[`config/.bun-version`](../config/.bun-version). Use `mise exec -- pnpm …`
+without shell activation. The cloud workspace and its Dockerfiles retain their
+own runtime pins.
 
 The server, its workers, and its packaged dependencies target Node 24. The compatibility launcher and CLI still target Node 18; the launcher hands off to bundled Node 24 before loading server code. WSL guest programs and host discovery retain their Node 18 minimum. Keep Node 24 APIs and server imports out of these host compatibility paths. Running an unpackaged server directly requires Node 24 or newer.
 
-`corepack enable` needs Corepack 0.34.5 or newer (`npm install -g corepack@latest`). On Windows it fails with `EPERM` outside an elevated shell when Node is in `C:\Program Files\nodejs`; run `npm install -g pnpm@<that version>` instead.
+If using the upstream Corepack setup, `corepack enable` needs Corepack 0.34.5 or newer (`npm install -g corepack@latest`). On Windows it fails with `EPERM` outside an elevated shell when Node is in `C:\Program Files\nodejs`; run `npm install -g pnpm@<that version>` instead.
 
 `pnpm install` compiles native modules such as `node-pty`, so a fresh machine also needs:
 
